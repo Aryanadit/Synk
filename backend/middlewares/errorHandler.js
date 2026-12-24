@@ -1,5 +1,5 @@
 export const errorHandler = (err, req, res, next) => {
-    const statusCode = err.statusCode || 500;
+    const statusCode = err.statusCode || (err.name === "MulterError" ? 400 : 500);
 
     // Only log server errors
     if (statusCode >= 500) {

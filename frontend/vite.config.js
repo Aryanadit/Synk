@@ -12,6 +12,11 @@ export default defineConfig({
         changeOrigin: true,
         credentials: true,
       },
+      "/socket.io": {
+        target: "http://localhost:5050",
+        changeOrigin: true,
+        ws: true,
+      },
     },
   },
 });

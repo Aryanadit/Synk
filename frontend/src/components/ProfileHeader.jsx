@@ -2,11 +2,13 @@ import { useState, useRef } from "react";
 import { Camera, VolumeOffIcon, Volume2Icon } from "lucide-react";
 import { useAuthStore } from "../store/useAuthStore";
 import { useChatStore } from "../store/useChatStore";
+import { useSocketStore } from "../store/useSocketStore.js";
 
 const mouseClickSound = new Audio("/sounds/mouse-click.mp3");
 
 function ProfileHeader() {
   const authUser = useAuthStore((state) => state.authUser);
+  const profilePics = useSocketStore((state) => state.profilePics);
   const updateProfilePic = useAuthStore((state) => state.updateProfilePic);
   const isUpdatingProfile = useAuthStore((state) => state.isUpdatingProfile);
 
@@ -37,7 +39,7 @@ function ProfileHeader() {
             onClick={() => fileInputRef.current.click()}
           >
             <img
-              src={preview || authUser?.profilePic?.url || "/avatar.png"}
+              src={preview || profilePics[authUser?._id]?.url || authUser?.profilePic?.url || "/avatar.png"}
               alt={authUser?.fullName || "User"}
               className={`w-10 h-10 rounded-full object-cover transition ${
                 isUpdatingProfile ? "opacity-60" : ""

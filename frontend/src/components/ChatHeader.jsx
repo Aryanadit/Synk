@@ -8,6 +8,9 @@ function ChatHeader() {
   const selectedUser = useChatStore((state) => state.selectedUser);
   const setSelectedUser = useChatStore((state) => state.setSelectedUser);
   const onlineUsers = useSocketStore((state) => state.onlineUsers);
+  const typingUsers = useSocketStore((state) => state.typingUsers);
+  const profilePics = useSocketStore((state) => state.profilePics);
+  const isTyping = selectedUser && typingUsers.includes(String(selectedUser._id));
 
   useEffect(() => {
     const handleEscKey = (event) => {
@@ -16,7 +19,7 @@ function ChatHeader() {
 
     window.addEventListener("keydown", handleEscKey);
     return () => window.removeEventListener("keydown", handleEscKey);
-  }, []);
+  }, [setSelectedUser]);
 
   return (
     <div className="flex items-center justify-between px-5 py-4">
@@ -25,7 +28,7 @@ function ChatHeader() {
         {/* Avatar */}
         <div className="relative w-9 h-9 rounded-full overflow-hidden">
           <img
-            src={selectedUser?.profilePic?.url || "/avatar.png"}
+            src={profilePics[selectedUser?._id]?.url || selectedUser?.profilePic?.url || "/avatar.png"}
             alt={selectedUser?.fullName}
             className="w-full h-full object-cover"
           />
@@ -43,8 +46,10 @@ function ChatHeader() {
                 ? "Online"
                 : "Offline"}
             </span>
-            <span className="text-base-content/45">
-              {selectedUser && onlineUsers.includes(selectedUser._id)
+            <span className={isTyping ? "text-base-content/70" : "text-base-content/45"}>
+              {isTyping
+                ? "• typing…"
+                : selectedUser && onlineUsers.includes(selectedUser._id)
                 ? "• active now"
                 : formatLastSeen(selectedUser?.lastSeen)}
             </span>
