@@ -18,7 +18,7 @@ function App() {
 
   useEffect( () => {
     checkAuth()
-  } , [])
+  } , [checkAuth])
 
   console.log({authUser})
 
@@ -58,4 +58,4 @@ function App() {
 }
 
 
-export default App ; 
+export default App;

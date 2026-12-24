@@ -13,10 +13,11 @@ function ChatList() {
   const isUsersLoading = useChatStore((state) => state.isUsersLoading);
   const setSelectedUser = useChatStore((state) => state.setSelectedUser);
   const onlineUsers = useSocketStore((state) => state.onlineUsers);
+  const profilePics = useSocketStore((state) => state.profilePics);
 
   useEffect(() => {
     getMyChatPartners();
-  }, []);
+  }, [getMyChatPartners]);
 
   if (isUsersLoading) return <UserLoadingSkeleton />;
   if (chats.length === 0) return <NoChatsFound />;
@@ -47,7 +48,7 @@ function ChatList() {
             {/* Avatar */}
             <div className="relative w-9 h-9 rounded-full overflow-hidden">
               <img
-                src={chat.profilePic?.url || "/avatar.png"}
+                src={profilePics[chat._id]?.url || chat.profilePic?.url || "/avatar.png"}
                 alt={chat.fullName}
                 className="w-full h-full object-cover"
               />

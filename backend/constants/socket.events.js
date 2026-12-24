@@ -6,6 +6,7 @@ export const SOCKET_EVENTS = {
   MESSAGE_SENT: "messageSent",
 
   ONLINE_USERS: "onlineUsers",
+  PROFILE_UPDATED: "profileUpdated",
 
   TYPING: "typing",
   STOP_TYPING: "stopTyping",

@@ -22,7 +22,7 @@ export const useAuthStore = create((set, get) => ({
       if (user) {
         useSocketStore.getState().connectSocket(user);
       }
-    } catch (err) {
+    } catch {
       set({ authUser: null });
     } finally {
       set({ isCheckingAuth: false });

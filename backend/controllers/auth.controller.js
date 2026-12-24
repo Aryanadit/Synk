@@ -9,6 +9,8 @@ import {
 
 import { uploadMedia, deleteMedia } from "../services/media.service.js";
 import { sendWelcomeEmail } from "../services/email.service.js";
+import { getIO } from "../socket/socket.js";
+import { SOCKET_EVENTS } from "../constants/socket.events.js";
 
 //TODO: add forgot password controller, template and email service already created
 
@@ -48,6 +50,10 @@ export const signup = asyncHandler(async (req, res) => {
 
   if (!fullName || !email || !password) {
     throw new ApiError(400, "All fields are required");
+  }
+
+  if (password.length < 6) {
+    throw new ApiError(400, "Password must be at least 6 characters");
   }
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -115,9 +121,9 @@ export const updateProfile = asyncHandler(async (req, res) => {
 
   let newProfilePic;
 
-  if (req.file?.path) {
+  if (req.file?.buffer) {
     try {
-      newProfilePic = await uploadMedia(req.file.path, "profile-pics");
+      newProfilePic = await uploadMedia(req.file.buffer, "profile-pics");
     } catch (error) {
       throw new ApiError(500, "Profile upload failed");
     }
@@ -136,6 +142,13 @@ export const updateProfile = asyncHandler(async (req, res) => {
   }
 
   await user.save();
+
+  if (newProfilePic) {
+    getIO().emit(SOCKET_EVENTS.PROFILE_UPDATED, {
+      userId: user._id.toString(),
+      profilePic: user.profilePic,
+    });
+  }
 
   const safeUser = user.toObject();
   delete safeUser.password;

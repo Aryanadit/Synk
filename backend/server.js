@@ -17,7 +17,7 @@ import { initSocket } from "./socket/socket.js";
 
 console.log("CLIENT_URL:", process.env.CLIENT_URL);
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 5050;
 
 const app = express();
 
@@ -48,7 +48,11 @@ initSocket(server);
 // app.listen(PORT, () => {})
 
 // ✅ USE server.listen INSTEAD
-server.listen(PORT, () => {
-  connectToMongoDB();
-  console.log(`Server is running on port ${PORT}`);
-});
+const startServer = async () => {
+  await connectToMongoDB();
+  server.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+  });
+};
+
+startServer();

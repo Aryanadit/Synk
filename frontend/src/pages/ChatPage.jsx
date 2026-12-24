@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { useAuthStore } from "../store/useAuthStore.js";
 import { useChatStore } from "../store/useChatStore.js";
 
 import AppContainer from "../components/AppContainer.jsx";
@@ -32,7 +31,7 @@ function ChatPage() {
       console.log("♻️ Cleaning up listener");
       unsubscribeFromMessages();
     };
-  }, [selectedUser]);
+  }, [selectedUser, subscribeToMessages, unsubscribeFromMessages]);
 
   console.log("SELECTED USER:", selectedUser);
 

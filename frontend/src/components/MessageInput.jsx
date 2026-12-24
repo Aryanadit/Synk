@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ImagePlus, Loader2, Send, X } from "lucide-react";
 import { useChatStore } from "../store/useChatStore.js";
+import { useSocketStore } from "../store/useSocketStore.js";
 
 const ACCEPT_ATTR =
   "image/jpeg,image/png,image/webp,video/mp4,video/x-matroska,.mkv";
@@ -12,10 +13,38 @@ function MessageInput() {
 
   const fileInputRef = useRef(null);
   const textareaRef = useRef(null);
+  const typingTimeoutRef = useRef(null);
+  const isTypingRef = useRef(false);
 
   const sendMessage = useChatStore((s) => s.sendMessage);
   const isSendingMessage = useChatStore((s) => s.isSendingMessage);
   const selectedUser = useChatStore((s) => s.selectedUser);
+  const socket = useSocketStore((s) => s.socket);
+
+  const stopTyping = useCallback(() => {
+    if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
+    typingTimeoutRef.current = null;
+    if (isTypingRef.current && socket && selectedUser?._id) {
+      socket.emit("stopTyping", { to: selectedUser._id });
+    }
+    isTypingRef.current = false;
+  }, [selectedUser, socket]);
+
+  useEffect(() => stopTyping, [stopTyping]);
+
+  const onTextChange = (value) => {
+    setText(value);
+    if (!socket || !selectedUser?._id || !value.trim()) {
+      stopTyping();
+      return;
+    }
+    if (!isTypingRef.current) {
+      socket.emit("typing", { to: selectedUser._id });
+      isTypingRef.current = true;
+    }
+    if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
+    typingTimeoutRef.current = setTimeout(stopTyping, 1200);
+  };
 
   const clearAttachment = useCallback(() => {
     setImageFile(null);
@@ -41,6 +70,7 @@ function MessageInput() {
 
   const submit = async () => {
     if (!selectedUser || isSendingMessage) return;
+    stopTyping();
     const trimmed = text.trim();
     if (!trimmed && !imageFile) return;
 
@@ -118,7 +148,7 @@ function MessageInput() {
             ref={textareaRef}
             rows={1}
             value={text}
-            onChange={(e) => setText(e.target.value)}
+            onChange={(e) => onTextChange(e.target.value)}
             onKeyDown={onKeyDown}
             placeholder={
               selectedUser

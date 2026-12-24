@@ -12,10 +12,11 @@ function ContactList() {
   const isUsersLoading = useChatStore((state) => state.isUsersLoading);
   const setSelectedUser = useChatStore((state) => state.setSelectedUser);
   const onlineUsers = useSocketStore((state) => state.onlineUsers);
+  const profilePics = useSocketStore((state) => state.profilePics);
 
   useEffect(() => {
     getAllContacts();
-  }, []);
+  }, [getAllContacts]);
 
   if (isUsersLoading) return <UserLoadingSkeleton />;
   if (allContacts.length === 0) return <NoChatsFound />;
@@ -37,7 +38,7 @@ function ContactList() {
             {/* Avatar */}
             <div className="relative w-10 h-10 rounded-full overflow-hidden">
               <img
-                src={contact.profilePic?.url || "/avatar.png"}
+                src={profilePics[contact._id]?.url || contact.profilePic?.url || "/avatar.png"}
                 alt={contact.fullName}
                 className="w-full h-full object-cover"
               />

@@ -16,7 +16,9 @@ const fileFilter = (req, file, cb) => {
   if (allowedTypes.includes(file.mimetype)) {
     cb(null, true);
   } else {
-    cb(new Error("Unsupported file type"), false);
+    const error = new Error("Unsupported file type");
+    error.statusCode = 400;
+    cb(error, false);
   }
 };
 
