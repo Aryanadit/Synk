@@ -2,7 +2,7 @@
 
 Synk is a real-time one-to-one chat app built with React, Vite, Express, MongoDB, and Socket.IO.
 
-New here? Follow the [step-by-step start guide](docs/START_HERE.md) to open the demo or run both apps. The [project guide](docs/PROJECT_GUIDE.md) covers architecture, environment variables, routes, and operations. The [source reference](docs/SOURCE_REFERENCE.md) documents the current files, functions, inputs, outputs, and dependencies.
+New here? Follow the [step-by-step start guide](docs/START_HERE.md) to open the demo or run both apps.
 
 ## Quick start
 
