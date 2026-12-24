@@ -6,7 +6,7 @@ This guide covers the online demo and running both parts of Synk on your compute
 
 Open **[Synk online demo](https://synk-frontend-five.vercel.app/)**.
 
-The demo currently opens on the login page. To make a new account, click **Sign up** from that page. Do not open `/signup` by typing it directly: that currently returns a Vercel 404. A route fix has been added to this repository, but the hosted site needs a new deployment before direct `/signup` links work.
+The demo opens on the login page. To make a new account, click **Sign up** or open the direct [signup page](https://synk-frontend-five.vercel.app/signup). The direct route was checked on 2026-12-25 and loads the signup form.
 
 The online page is hosted separately from this local project. The hosted backend, account creation, and sending messages depend on the deployment’s API and database configuration. The local end-to-end checks are recorded in [the verification report](VERIFICATION_REPORT.md).
 
