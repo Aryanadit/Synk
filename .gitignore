@@ -22,6 +22,10 @@ dist/
 build/
 coverage/
 
+# Keep detailed local project notes out of Git; publish only the start/setup guide.
+docs/*
+!docs/START_HERE.md
+
 # Tooling caches
 .vite/
 .turbo/
